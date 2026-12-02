@@ -1,0 +1,56 @@
+{
+  "name": "locale-proof",
+  "displayName": "i18n Translation QA — Locale Proof",
+  "description": "Compare JSON locale catalogs locally. Find missing, extra, empty, type and ICU placeholder defects before release.",
+  "version": "1.0.0",
+  "publisher": "phuc-apps",
+  "engines": { "vscode": "^1.95.0" },
+  "categories": ["Linters", "Testing", "Other"],
+  "keywords": ["i18n", "localization", "translation", "locale", "ICU", "i18next", "JSON", "QA"],
+  "main": "./dist/extension.js",
+  "icon": "assets/icon.png",
+  "license": "SEE LICENSE IN LICENSE",
+  "activationEvents": ["onCommand:localeProof.compare", "onCommand:localeProof.workspaceAudit", "onCommand:localeProof.sample"],
+  "contributes": {
+    "commands": [
+      { "command": "localeProof.compare", "title": "Locale Proof: Compare Two JSON Catalogs" },
+      { "command": "localeProof.sample", "title": "Locale Proof: Open Safe Sample Report" },
+      { "command": "localeProof.workspaceAudit", "title": "Locale Proof Pro: Audit Multiple Locale Files" },
+      { "command": "localeProof.exportMarkdown", "title": "Locale Proof Pro: Open Markdown Release Report" },
+      { "command": "localeProof.exportJson", "title": "Locale Proof Pro: Open JSON Release Report" },
+      { "command": "localeProof.pseudo", "title": "Locale Proof Pro: Preview Pseudolocalized Catalog" },
+      { "command": "localeProof.activatePro", "title": "Locale Proof: Activate Pro License" },
+      { "command": "localeProof.deactivatePro", "title": "Locale Proof: Deactivate Pro License" },
+      { "command": "localeProof.plans", "title": "Locale Proof: View Pro Plans" }
+    ],
+    "menus": { "editor/context": [{ "command": "localeProof.compare", "when": "editorLangId == json", "group": "navigation@10" }] },
+    "configuration": {
+      "title": "Locale Proof",
+      "properties": {
+        "localeProof.messageSyntax": {
+          "type": "string", "enum": ["icu", "i18next", "plain"], "default": "icu",
+          "description": "Message syntax for Pro placeholder QA and pseudolocalization. ICU uses the FormatJS parser; i18next recognizes {{name}} placeholders; plain skips placeholder analysis."
+        },
+        "localeProof.targetLocale": {
+          "type": "string", "default": "en", "maxLength": 40,
+          "description": "BCP 47 locale used for ICU plural-category validation during two-file comparison."
+        }
+      }
+    }
+  },
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
+  "scripts": {
+    "test": "node --test core.test.js",
+    "build": "esbuild extension.js --bundle --platform=node --format=cjs --target=node20 --external:vscode --alias:jsonc-parser=./node_modules/jsonc-parser/lib/esm/main.js --outfile=dist/extension.js --legal-comments=none",
+    "vscode:prepublish": "npm run build",
+    "package": "npm run build && vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "@formatjs/icu-messageformat-parser": "2.11.4",
+    "jsonc-parser": "3.3.1"
+  },
+  "devDependencies": { "@vscode/vsce": "3.6.2", "esbuild": "0.25.12" },
+  "repository": { "type": "git", "url": "https://github.com/tanphuccgl/locale-proof.git" },
+  "bugs": { "url": "https://github.com/tanphuccgl/locale-proof/issues" },
+  "homepage": "https://github.com/tanphuccgl/locale-proof#readme"
+}

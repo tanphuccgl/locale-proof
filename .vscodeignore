@@ -1,0 +1,12 @@
+.private/**
+reports/**
+tools/**
+**/*.test.js
+test-host.js
+.git/**
+.gitignore
+package-lock.json
+node_modules/**
+core.js
+license.js
+extension.js

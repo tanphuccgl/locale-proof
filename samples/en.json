@@ -1,0 +1,5 @@
+{
+  "welcome": "Welcome, {name}!",
+  "items": "{count, plural, one {# item} other {# items}}",
+  "nav": { "save": "Save", "cancel": "Cancel" }
+}

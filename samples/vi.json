@@ -1,0 +1,5 @@
+{
+  "welcome": "Xin chào!",
+  "items": "{count, plural, other {# mục}}",
+  "nav": { "save": "", "legacy": "Cũ" }
+}

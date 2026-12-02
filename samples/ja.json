@@ -1,0 +1,5 @@
+{
+  "welcome": "ようこそ、{name}さん！",
+  "items": "{count, plural, other {# 件}}",
+  "nav": { "save": "保存", "cancel": "キャンセル" }
+}
